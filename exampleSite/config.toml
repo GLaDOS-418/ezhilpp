@@ -1,17 +1,13 @@
 baseURL = "http://example.org/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Ezhil"
 theme = "ezhil"
-paginate = 5
 
 copyright = "© Copyright notice"
 
 pygmentsstyle = "solarized-dark"
 pygmentscodefences = true
 pygmentscodefencesguesssyntax = true
-
-googleAnalytics = "UA-123-45"
-disqusShortname = "ezhil-demo"
 
 summaryLength = 20
 
@@ -53,6 +49,16 @@ url = "https://github.com/vividvilla/ezhil"
 name = "RSS"
 icon = "rss"
 url = "/index.xml"
+
+[pagination]
+pagerSize = 5
+
+[services.disqus]
+shortname = "ezhil-demo"
+
+[params.shareButtons]
+size = "small"
+networks = ["reddit", "email"]
 
 [taxonomies]
    tag = "tags"

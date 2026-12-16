@@ -22,7 +22,7 @@
 {{ end }}
 
 <!-- Disable if content type is excluded in config -->
-{{- if and (isset .Params "type") (in .Site.Params.disableCommentsTypes .Params.type) -}}
+{{- if and (isset .Params "type") (in .Site.Params.disableCommentsTypes .Type) -}}
 {{- $.Scratch.Set "isComments" false -}}
 {{- end -}}
 

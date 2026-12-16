@@ -13,7 +13,7 @@ description: Here is a demo of all shortcodes available in Hugo.
 
 ## Github Gist
 
-{{< gist spf13 7896402 >}}
+[View the gist on GitHub](https://gist.github.com/spf13/7896402)
 
 ## Youtube video
 
@@ -21,7 +21,7 @@ description: Here is a demo of all shortcodes available in Hugo.
 
 ## Tweet
 
-{{< tweet 877500564405444608 >}}
+[View the post on X](https://x.com/i/web/status/877500564405444608)
 
 ## Vimeo
 
