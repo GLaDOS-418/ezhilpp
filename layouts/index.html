@@ -4,8 +4,8 @@
    Two sections:
    1. Recent Posts: paginated list from params.mainSections, excludes posts
       with hidden=true in front matter. Uses Hugo's .Paginate for pagination.
-   2. Recent Logs: shows last N logs (params.logsOnHomepage, default 5)
-      with a "view all ->" link to /logs/.
+   2. Recent Notes: shows last N notes (params.notesOnHomepage, default 5)
+      with a "view all ->" link to /notes/.
    ========================================================================== */}}
 <!DOCTYPE html>
 <html>
@@ -40,17 +40,17 @@
       </div>
     </div>
 
-    {{ $logs := where .Site.RegularPages "Type" "logs" }}
-    {{ $logs = where $logs "Params.hidden" "ne" true }}
-    {{ $logsCount := .Site.Params.logsOnHomepage | default 5 }}
-    {{ if gt (len $logs) 0 }}
-    <div class="recent-logs section">
+    {{ $notes := where .Site.RegularPages "Type" "notes" }}
+    {{ $notes = where $notes "Params.hidden" "ne" true }}
+    {{ $notesCount := .Site.Params.notesOnHomepage | default 5 }}
+    {{ if gt (len $notes) 0 }}
+    <div class="recent-notes section">
       <h2 class="section-header">
-        Recent logs
+        Recent notes
       </h2>
       <div class="posts">
-        {{ range first $logsCount $logs }}
-        <div class="post log-entry">
+        {{ range first $notesCount $notes }}
+        <div class="post note-entry">
           <div class="meta">{{ dateFormat "Jan 2, 2006" .Date }}{{ if .Draft }} <span class="draft-label">DRAFT</span> {{ end }}</div>
           <a class="title" href="{{ .RelPermalink }}">{{.Title}}</a> &mdash;
           <span class="description">
@@ -63,7 +63,7 @@
         </div>
         {{ end }}
       </div>
-      <a class="view-all" href="/logs/">view all &rarr;</a>
+      <a class="view-all" href="/notes/">view all &rarr;</a>
     </div>
     {{ end }}
   </div>

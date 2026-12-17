@@ -1,5 +1,5 @@
-{{/* logs/list.html -- Log entries list page. Same as _default/list.html
-   but with a fixed title "all logs" and card-style entries with descriptions. */}}
+{{/* notes/list.html -- Notes list page. Same as _default/list.html
+   but with a fixed title "all notes" and card-style entries with descriptions. */}}
 <!DOCTYPE html>
 <html>
 {{ partial "header.html" . }}
@@ -11,16 +11,16 @@
     {{ if isset .Data "Term" }}
       <h1>Entries tagged - "{{ .Data.Term }}"</h1>
     {{ else }}
-      <h1 class="page-title">all logs</h1>
+      <h1 class="page-title">all notes</h1>
     {{ end }}
 
     {{ with .Content }}{{ . }}{{ end }}
 
     <div class="posts">
-      {{- range .Data.Pages -}}
+      {{- range .Pages -}}
       {{- if (in (.Site.Params.excludedTypes | default (slice "page")) .Type) -}}
       {{- else -}}
-      <div class="post log-entry">
+      <div class="post note-entry">
         <div class="meta">{{ dateFormat "Jan 2, 2006" .Date }}{{ if .Draft }} <span class="draft-label">DRAFT</span> {{ end }}</div>
         <a class="title" href="{{ .RelPermalink }}">{{.Title}}</a> &mdash;
         <span class="description">

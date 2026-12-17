@@ -434,7 +434,7 @@ code {
 
 /* ==========================================================================
    Homepage Sections & Posts
-   Recent posts/logs lists, post metadata, draft labels, view-all links.
+   Recent posts/notes lists, post metadata, draft labels, view-all links.
    ========================================================================== */
 
 .section .section-header {
@@ -450,11 +450,11 @@ code {
     margin-bottom: 30px;
 }
 
-.recent-logs .posts .log-entry {
+.recent-notes .posts .note-entry {
     margin-bottom: 18px;
 }
 
-.recent-logs .posts .log-entry .description {
+.recent-notes .posts .note-entry .description {
     font-size: 0.9em;
 }
 

@@ -27,8 +27,8 @@ Clean and minimal personal blog and portfolio theme for Hugo. Forked from [Ezhil
 * MermaidJS diagram support with pan-and-zoom and **hand-drawn sketch style**
 * **Dashed borders** around code blocks, mermaid diagrams, and images
 * **Toolbar copy buttons** on code blocks and mermaid diagrams
-* **Logs section** - separate content type for short-form posts (TIL, notes, etc.)
-* **Reading time** display on posts and logs
+* **Notes section** - short technical entries
+* **Reading time** display on posts and notes
 * **Last updated date** shown when content has been modified
 * **Sticky header** with bottom border
 * **Sticky heading breadcrumb trail** on post/log pages (tracks h2/h3 hierarchy)
@@ -78,8 +78,8 @@ summaryLength = 20
     # Content types which are included in home page recent posts list.
     mainSections = ["posts"]
 
-    # Number of recent logs to show on the homepage (Optional). Defaults to 5.
-    # logsOnHomepage = 5
+    # Number of recent notes to show on the homepage (Optional). Defaults to 5.
+    # notesOnHomepage = 5
 
     # Content types which are excludes Disqus comments.
     disableCommentsTypes = ["page"]
@@ -123,8 +123,8 @@ url = "/posts"
 weight = 2
 
 [[menu.main]]
-name = "Logs"
-url = "/logs"
+name = "Notes"
+url = "/notes"
 weight = 3
 
 [[menu.main]]
@@ -339,23 +339,23 @@ Here's how the above will look:
 - Removing `<base>` breaks the image links so a `render-image` hook is added to canonicalise the image link and fix the above issue.
 - A `render-link` hook is **not** required since Hugo resolves internal links correctly via `.RelPermalink`. Only raw relative `.md` links (e.g. Obsidian-style `[text](other-post.md)`) would break, and those should be avoided in Hugo content.
 
-## Logs Section
+## Notes section
 
-The theme supports a separate "Logs" content type for short-form posts (TIL, notes, snippets, etc.). Logs have their own list/single templates and appear in a dedicated "Recent logs" section on the homepage.
+Notes are short technical entries. They have their own list and page templates and appear under "Recent notes" on the homepage.
 
 ### Setup
 
-1. Create `content/logs/` in your site
+1. Create `content/notes/` in your site
 2. Add a menu entry in your site config:
 ```toml
 [[menu.main]]
-name = "Logs"
-url = "/logs"
+name = "Notes"
+url = "/notes"
 weight = 3
 ```
-3. Create log entries using the archetype:
+3. Create a note with Hugo:
 ```sh
-hugo new logs/my-first-log.md
+hugo new notes/my-first-note.md
 ```
 
 ### Front-matter
@@ -372,13 +372,13 @@ socialshare: true
 ---
 ```
 
-The homepage shows the latest 5 logs by default. Configure via `logsOnHomepage` param:
+The homepage shows the latest 5 notes by default. Configure via `notesOnHomepage` param:
 ```toml
 [params]
-    logsOnHomepage = 10
+    notesOnHomepage = 10
 ```
 
-Hugo auto-generates a separate RSS feed at `/logs/index.xml`. Tags are shared across posts and logs.
+Hugo auto-generates a separate RSS feed at `/notes/index.xml`. Tags are shared across posts and notes.
 
 ## Dark Mode Toggle
 
