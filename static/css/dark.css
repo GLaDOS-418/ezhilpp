@@ -170,6 +170,12 @@ code {
     border-color: #444;
 }
 
+/* Invert monochrome drawings while keeping the visible border dark. */
+html:not([data-theme="light"]) .markdown img.excalidraw-diagram {
+    filter: invert(1);
+    border-color: #bbb;
+}
+
 .code-toolbar {
     background: #1a1a1a;
     border-bottom-color: #444;

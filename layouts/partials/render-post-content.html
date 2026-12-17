@@ -10,7 +10,7 @@
     {{- errorf "%s: Excalidraw embed %q needs a generated SVG at %q" $.File.Path $drawing $asset -}}
   {{- else -}}
     {{- $alt := htmlUnescape (index . 2) | default (path.Base $drawing) -}}
-    {{- $image := printf `<p><img src="%s" alt="%s"></p>` (relURL $file | htmlEscape) (htmlEscape $alt) -}}
+    {{- $image := printf `<p><img class="excalidraw-diagram" src="%s" alt="%s"></p>` (relURL $file | htmlEscape) (htmlEscape $alt) -}}
     {{- $content = replace $content (index . 0) $image -}}
   {{- end -}}
 {{- end -}}

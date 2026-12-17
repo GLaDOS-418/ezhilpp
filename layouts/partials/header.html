@@ -79,7 +79,9 @@
        In "auto" mode: dark.css gets media query so it only activates with OS dark preference.
        syntax-dark.css is always loaded (it has its own internal @media / data-theme selectors). */}}
   {{- if or (eq .Site.Params.mode "auto") (eq .Site.Params.mode "dark") -}}
-  <link rel="stylesheet" type="text/css" href="{{ .Site.BaseURL }}css/dark.css" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} />
+  {{/* Refresh cached CSS when the dark-mode rules change. */}}
+  {{- $darkCSSVersion := readFile "static/css/dark.css" | sha256 | truncate 12 "" -}}
+  <link rel="stylesheet" type="text/css" href="{{ .Site.BaseURL }}css/dark.css?v={{ $darkCSSVersion }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} />
   <link rel="stylesheet" type="text/css" href="{{ .Site.BaseURL }}css/syntax-dark.css" />
   {{- if isset .Site.Params "customdarkcss" }}
   <link rel="stylesheet" type="text/css" href="{{ .Site.BaseURL }}{{ .Site.Params.customDarkCSS }}" {{ if eq .Site.Params.mode "auto" }}media="(prefers-color-scheme: dark)"{{ end }} />
