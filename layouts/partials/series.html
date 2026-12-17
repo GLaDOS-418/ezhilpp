@@ -1,0 +1,15 @@
+{{- $current := . -}}
+{{- range .GetTerms "series" -}}
+  <nav class="post-series" aria-label="In this series · {{ .Title }}">
+    <p class="post-series-title"><strong>Series:</strong> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></p>
+    <ol>
+      {{- range .Pages }}
+        {{- if eq . $current }}
+          <li aria-current="page"><strong>{{ .LinkTitle }}</strong> <span aria-hidden="true">←</span> <em class="post-series-current">You Are Here</em></li>
+        {{- else }}
+          <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ if .Draft }} <span class="draft-label">Draft</span>{{ end }}</li>
+        {{- end }}
+      {{- end }}
+    </ol>
+  </nav>
+{{- end -}}

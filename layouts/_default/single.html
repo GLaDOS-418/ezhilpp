@@ -20,6 +20,8 @@
       <div class="meta">Posted at &mdash; {{ dateFormat "Jan 2, 2006" .Date }} · {{ .ReadingTime }} min read{{ if .Draft }} <span class="draft-label">DRAFT</span> {{ end }}{{ if and (ne .Lastmod .Date) (not .Lastmod.IsZero) }} · Updated: {{ dateFormat "Jan 2, 2006" .Lastmod }}{{ end }}</div>
     </div>
 
+    {{ partial "series.html" . }}
+
     <div class="markdown">
       {{ partial "render-post-content.html" . }}
     </div>

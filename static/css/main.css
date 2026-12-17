@@ -502,6 +502,38 @@ code {
     margin: 0;
 }
 
+.post-series {
+    --series-red: #a00;
+    margin: 0 0 1.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px dashed var(--series-red);
+    border-radius: 4px;
+    background-color: color-mix(in srgb, var(--series-red) 7%, transparent);
+    overflow-wrap: anywhere;
+}
+
+.post-series-title {
+    margin: 0 0 0.4rem;
+}
+
+.post-series ol {
+    margin: 0;
+    padding-inline-start: 1.5rem;
+}
+
+.post-series li + li {
+    margin-top: 0.2rem;
+}
+
+.post-series a:hover {
+    text-decoration: none;
+    opacity: 0.8;
+}
+
+.post-series-current {
+    font-size: 0.85em;
+}
+
 .post-tags a {
 	margin-right: 5px;
 }

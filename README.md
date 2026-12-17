@@ -145,6 +145,7 @@ url = "https://twitter.com/gohugoio"
 # Enable tags.
 [taxonomies]
    tag = "tags"
+   series = "series"
 ```
 
 Create a test post and note, then start the preview with drafts enabled:
@@ -406,6 +407,21 @@ The homepage shows the latest 5 notes by default. Configure via `notesOnHomepage
 ```
 
 Hugo auto-generates a separate RSS feed at `/notes/index.xml`. Tags are shared across posts and notes.
+
+## Post series
+
+Add `series = "series"` to `[taxonomies]` in `hugo.toml`. In each article’s front matter, set the series name and reading order.
+
+```yaml
+Series: Queue Design
+series_weight: 10
+```
+
+Hugo groups series names regardless of letter case. Write the name as you want it to appear and give each part a different weight. Hugo lists smaller weights first. Weights such as 10, 20, and 30 leave room to insert an article later.
+
+The theme shows a **Series** block before the article body. The series name links to its page, and the ordered list marks the current post with *You Are Here*. The block uses the theme’s red in light and dark mode. The article’s table of contents stays where you put it.
+
+Hugo lists the series at `/series/`. To add an introduction to **Queue Design**, create `content/series/queue-design/_index.md` and write it below the front matter.
 
 ## Dark Mode Toggle
 
