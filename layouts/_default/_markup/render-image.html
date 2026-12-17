@@ -1,3 +1,15 @@
+{{- if site.Params.checkImages -}}
+  {{- $source := .Destination -}}
+  {{- $imagePath := (urls.Parse $source).Path -}}
+  {{- if not (and (hasPrefix $source "images/") (hasPrefix (path.Clean $imagePath) "images/")) -}}
+    {{- errorf "%s: image path %q must start with images/ and stay in that directory" .Position $source -}}
+  {{- else -}}
+    {{- $file := path.Join "static" $imagePath -}}
+    {{- if or (not (fileExists $file)) (os.Stat $file).IsDir -}}
+      {{- errorf "%s: image %q does not point to a file under static/images/" .Position $source -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 {{/* render-image.html -- Image render hook. Prepends "/" to make paths
    absolute from site root (required for Hugo's URL handling). */}}
 <img src="/{{ .Destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }} title="{{ . }}"{{ end }} />
