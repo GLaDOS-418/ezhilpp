@@ -1,0 +1,17 @@
+{{- $content := string .Content -}}
+{{- $embed := `<p>!\[\[Excalidraw/([^\[\]|<>]+?)\.(?:excalidraw(?:\.md)?|md)(?:\|([^\[\]<>]*))?\]\]</p>` -}}
+{{- range findRESubmatch $embed $content -}}
+  {{- $drawing := htmlUnescape (index . 1) -}}
+  {{- $file := path.Join "images/excalidraw" (printf "%s.svg" $drawing) -}}
+  {{- $asset := path.Join "static" $file -}}
+  {{- if not (hasPrefix $file "images/excalidraw/") -}}
+    {{- errorf "%s: Excalidraw embed %q must stay in the Excalidraw folder" $.File.Path $drawing -}}
+  {{- else if and site.Params.checkImages (or (not (fileExists $asset)) (os.Stat $asset).IsDir) -}}
+    {{- errorf "%s: Excalidraw embed %q needs a generated SVG at %q" $.File.Path $drawing $asset -}}
+  {{- else -}}
+    {{- $alt := htmlUnescape (index . 2) | default (path.Base $drawing) -}}
+    {{- $image := printf `<p><img src="%s" alt="%s"></p>` (relURL $file | htmlEscape) (htmlEscape $alt) -}}
+    {{- $content = replace $content (index . 0) $image -}}
+  {{- end -}}
+{{- end -}}
+{{- $content | safeHTML -}}

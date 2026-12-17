@@ -1,15 +1,22 @@
+{{- $source := .Destination -}}
+{{- $destination := $source -}}
+{{- $drawingLink := `^(\.\./)+Excalidraw/(.+)\.excalidraw$` -}}
+{{- if findRE $drawingLink $source -}}
+  {{- $destination = replaceRE $drawingLink "images/excalidraw/${2}.svg" $source -}}
+{{- end -}}
 {{- if site.Params.checkImages -}}
-  {{- $source := .Destination -}}
-  {{- $imagePath := (urls.Parse $source).Path -}}
-  {{- if not (and (hasPrefix $source "images/") (hasPrefix (path.Clean $imagePath) "images/")) -}}
-    {{- errorf "%s: image path %q must start with images/ and stay in that directory" .Position $source -}}
+  {{- $imagePath := (urls.Parse $destination).Path -}}
+  {{- $imageRoot := "images/" -}}
+  {{- if ne $source $destination -}}
+    {{- $imageRoot = "images/excalidraw/" -}}
+  {{- end -}}
+  {{- if not (and (hasPrefix $destination $imageRoot) (hasPrefix (path.Clean $imagePath) $imageRoot)) -}}
+    {{- errorf "%s: image path %q must resolve to a file under %s" .Position $source $imageRoot -}}
   {{- else -}}
     {{- $file := path.Join "static" $imagePath -}}
     {{- if or (not (fileExists $file)) (os.Stat $file).IsDir -}}
-      {{- errorf "%s: image %q does not point to a file under static/images/" .Position $source -}}
+      {{- errorf "%s: image %q does not point to an existing file at %q" .Position $source $file -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{/* render-image.html -- Image render hook. Prepends "/" to make paths
-   absolute from site root (required for Hugo's URL handling). */}}
-<img src="/{{ .Destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }} title="{{ . }}"{{ end }} />
+<img src="/{{ $destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }} title="{{ . }}"{{ end }} />
