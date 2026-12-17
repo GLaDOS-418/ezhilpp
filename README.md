@@ -112,23 +112,33 @@ networks = ["reddit", "email"]
 # Main menu which appears below site header.
 [[menu.main]]
 name = "Home"
-url = "/"
+pageRef = "/"
 weight = 1
 
 [[menu.main]]
 name = "All posts"
-url = "/posts"
+pageRef = "/posts"
 weight = 2
 
 [[menu.main]]
 name = "Notes"
-url = "/notes"
+pageRef = "/notes"
 weight = 3
 
 [[menu.main]]
+name = "Series"
+pageRef = "/series"
+weight = 4
+
+[[menu.main]]
 name = "Tags"
-url = "/tags"
+pageRef = "/tags"
 weight = 5
+
+[[menu.main]]
+name = "About"
+pageRef = "/about"
+weight = 6
 
 # Social media links which shows up on site header.
 # Uses feather icons for icons. You can [search icon names from here](https://feathericons.com/).
@@ -147,6 +157,8 @@ url = "https://twitter.com/gohugoio"
    tag = "tags"
    series = "series"
 ```
+
+Use `pageRef` for links to pages in your site. The theme hides links to missing pages and empty sections or taxonomies. About appears when `content/about.md` is available in the build. Series appears when the build includes a post in a series. Use `url` for external links.
 
 Create a test post and note, then start the preview with drafts enabled:
 
@@ -378,7 +390,7 @@ Notes are short technical entries. They have their own list and page templates a
 ```toml
 [[menu.main]]
 name = "Notes"
-url = "/notes"
+pageRef = "/notes"
 weight = 3
 ```
 3. Create a note with Hugo:

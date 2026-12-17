@@ -24,9 +24,15 @@
     </nav>
   </div>
 
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <ul class="flat">
       {{ range .Site.Menus.main }}
+      {{- if not .URL }}{{ continue }}{{ end -}}
+      {{- with .Page }}
+        {{- if and (eq .Kind "section") (not .RegularPagesRecursive) }}{{ continue }}{{ end -}}
+        {{- if and (eq .Kind "taxonomy") (not (where .Data.Terms.Alphabetical "Count" "gt" 0)) }}{{ continue }}{{ end -}}
+        {{- if and (eq .Kind "term") (not .Pages) }}{{ continue }}{{ end -}}
+      {{- end }}
       <li>
         <a href="{{ .URL }}">{{ .Name }}</a>
       </li>
